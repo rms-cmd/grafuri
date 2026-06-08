@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grafurile în Lumea Reală - Proiect Informatică Clasa a XI-a</title>
+  <meta name="description" content="Site web educațional interactiv despre grafuri neorientate, orientate și arbori. Creat pentru proiectul de informatică, clasa a XI-a.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+      <div class="logo-container" style="margin-bottom: 0;">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l4.5 7.5M15.5 7.5l-4.5 7.5M9 6h6"/></svg>
+        </div>
+        <span class="logo-text">GraphEdu</span>
+      </div>
+      <button class="hamburger-btn" id="mobile-menu-toggle">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar-nav">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l4.5 7.5M15.5 7.5l-4.5 7.5M9 6h6"/></svg>
+        </div>
+        <span class="logo-text">GraphEdu</span>
+      </div>
+
+      <!-- Theme Toggle Button -->
+      <button class="theme-toggle-btn" id="theme-toggle-btn">
+        <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" style="display: none;"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <span id="theme-toggle-text">Mod Luminos</span>
+      </button>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a class="nav-link active" data-target="home">
+              <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v11a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3"/></svg>
+              <span>Acasă</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="theory">
+              <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Partea Teoretică</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="solved-problems">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Probleme Rezolvate</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="proposed-problems">
+              <svg viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              <span>Probleme Propuse</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="quiz">
+              <svg viewBox="0 0 24 24"><path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Quiz Interactiv</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="crossword">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M9 5v14M15 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Rebus Tematic</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="applications">
+              <svg viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              <span>Aplicații Cotidiene</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="simulator">
+              <svg viewBox="0 0 24 24"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M4 4h1v1H4zm0 4h1v1H4zm0 4h1v1H4zM8 4h1v1H8zm4 0h1v1h-1z" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Simulator & Galerie</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-target="bibliography">
+              <svg viewBox="0 0 24 24"><path d="M16 4v12a2 2 0 00-2-2H4a2 2 0 00-2 2v4a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-2zM4 3h12M4 7h8"/></svg>
+              <span>Bibliografie</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>© 2026 Echipa GraphEdu<br>Clasa a XI-a A</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- ================= ACASĂ ================= -->
+      <section id="home" class="page-section active">
+        <div class="hero">
+          <div class="hero-badge">Proiect Didactic</div>
+          <h1>Grafurile în lumea reală</h1>
+          <p class="hero-subtitle">De la baza teoretică la aplicații practice. Descoperă conexiunile care guvernează internetul, navigația GPS, rețelele de socializare și infrastructura globală într-o manieră interactivă.</p>
+        </div>
+
+        <div class="card" style="margin-bottom: 2.5rem;">
+          <h2 class="section-title">Despre Proiect</h2>
+          <p style="margin-top: 1rem;">Acest site web a fost dezvoltat de o echipă de 4 elevi din clasa a XI-a ca proiect la disciplina <strong>Informatică</strong>, capitolul <strong>„Grafuri neorientate, grafuri orientate și arbori”</strong>. Scopul site-ului este de a aduce conceptele matematice și algoritmii pe grafuri mai aproape de înțelegerea elevilor prin vizualizări interactive, exemple practice din viața reală, rezolvări detaliate și jocuri educative.</p>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom: 1.5rem;">Echipa Noastră</h2>
+        <div class="grid-3">
+          <div class="card team-member">
+            <div class="avatar" style="background: linear-gradient(135deg, #00f2fe, #4facfe);">PA</div>
+            <div class="member-name">Pisoschi Alexandru</div>
+            <div class="member-role">Elevul 1</div>
+          </div>
+          <div class="card team-member">
+            <div class="avatar" style="background: linear-gradient(135deg, #a855f7, #da62ff);">GA</div>
+            <div class="member-name">Gheorghe Alexandru Andrei</div>
+            <div class="member-role">Elevul 2</div>
+          </div>
+          <div class="card team-member">
+            <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ff7e40);">RM</div>
+            <div class="member-name">Rada Mihai Ștefan</div>
+            <div class="member-role">Elevul 3</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Istoricul Grafurilor</h3>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Teoria grafurilor a luat naștere în anul 1736, când matematicianul elvețian <strong>Leonhard Euler</strong> a rezolvat celebra <em>„Problemă a celor șapte poduri din Königsberg”</em>. Orașul era împărțit de râul Pregel în patru zone de uscat, conectate prin șapte poduri. Euler a demonstrat că este imposibil să parcurgi un traseu care să treacă prin fiecare pod o singură dată și să se întoarcă la punctul de plecare. El a abstractizat uscatul drept puncte (noduri) și podurile drept linii (muchii), punând astfel bazele topologiei și teoriei grafurilor.</p>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 200px;">
+            <svg id="konigsberg-svg" viewBox="0 0 300 180" style="width: 100%; max-width: 260px; fill: none;">
+              <!-- Rivers and Islands -->
+              <rect x="0" y="70" width="300" height="40" fill="rgba(79, 172, 254, 0.15)" rx="4"/>
+              <ellipse cx="150" cy="90" rx="40" ry="20" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255, 255, 255, 0.2)"/>
+              
+              <!-- Graph Nodes Overlay (Eulerian view) -->
+              <circle cx="60" cy="90" r="8" fill="#00f2fe" filter="drop-shadow(0 0 5px #00f2fe)"/>
+              <circle cx="150" cy="30" r="8" fill="#00f2fe" filter="drop-shadow(0 0 5px #00f2fe)"/>
+              <circle cx="150" cy="150" r="8" fill="#00f2fe" filter="drop-shadow(0 0 5px #00f2fe)"/>
+              <circle cx="240" cy="90" r="8" fill="#00f2fe" filter="drop-shadow(0 0 5px #00f2fe)"/>
+              
+              <!-- Edges (The 7 bridges) -->
+              <path d="M60 90 Q105 60 150 30" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M60 90 Q105 120 150 150" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M60 90 H110" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M150 30 Q150 60 150 70" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M150 110 Q150 120 150 150" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M150 30 Q195 60 240 90" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M150 150 Q195 120 240 90" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3"/>
+              
+              <!-- Text labels -->
+              <text x="50" y="80" fill="#fff" font-size="9" font-family="Outfit">A</text>
+              <text x="145" y="20" fill="#fff" font-size="9" font-family="Outfit">B</text>
+              <text x="145" y="170" fill="#fff" font-size="9" font-family="Outfit">C</text>
+              <text x="245" y="80" fill="#fff" font-size="9" font-family="Outfit">D</text>
+            </svg>
+            <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">Modelarea abstractă a podurilor din Königsberg</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PARTEA TEORETICĂ ================= -->
+      <section id="theory" class="page-section">
+        <h2 class="section-title">Partea Teoretică</h2>
+        <p>Aici poți parcurge conceptele de bază din programa de clasa a XI-a. Selectează subcapitolul dorit:</p>
+        
+        <div class="tabs-container">
+          <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="theory-undirected">Grafuri Neorientate</button>
+            <button class="tab-btn" data-tab="theory-directed">Grafuri Orientate</button>
+            <button class="tab-btn" data-tab="theory-trees">Arbori & Proprietăți</button>
+            <button class="tab-btn" data-tab="theory-repr">Reprezentări & Sincronizator</button>
+          </div>
+
+          <!-- Subtab: Grafuri Neorientate -->
+          <div class="tab-panel active" id="theory-undirected">
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <h3>1. Definiție și Concepte Cheie</h3>
+              <p style="margin-top: 0.5rem;">Un <strong>graf neorientat</strong> este o pereche ordonată de mulțimi $G = (V, M)$, unde:</p>
+              <ul>
+                <li><strong>$V$</strong> este o mulțime finită și nevidă ale cărei elemente se numesc <strong>noduri</strong> (sau vârfuri).</li>
+                <li><strong>$M$</strong> este o mulțime de perechi neordonate de elemente distincte din $V$, numite <strong>muchii</strong>. O muchie între nodurile $u$ și $v$ este notată $\{u, v\}$.</li>
+              </ul>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Gradul unui nod</h3>
+                <p style="margin-top: 0.5rem;">Gradul unui nod $v$, notat $d(v)$, reprezintă numărul de muchii incidente cu nodul $v$ (numărul de muchii care se conectează la el).</p>
+                <ul>
+                  <li>Un nod cu gradul $0$ se numește <strong>izolat</strong>.</li>
+                  <li>Un nod cu gradul $1$ se numește <strong>terminal</strong> (sau frunză).</li>
+                  <li><strong>Teoremă:</strong> Într-un graf neorientat, suma gradelor tuturor nodurilor este egală cu dublul numărului de muchii: $\sum d(v) = 2 \cdot |M|$. De aici rezultă că în orice graf există un număr par de noduri de grad impar.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Drum, Lanț, Ciclu</h3>
+                <ul>
+                  <li><strong>Lanț:</strong> O succesiune de noduri în care oricare două noduri consecutive sunt adiacente (conectate printr-o muchie). Un lanț este <em>simplu</em> dacă nu trece prin aceeași muchie de mai multe ori și <em>elementar</em> dacă nu trece prin același nod de mai multe ori.</li>
+                  <li><strong>Ciclu:</strong> Un lanț simplu în care primul nod coincide cu ultimul. Ciclul este <em>elementar</em> dacă toate nodurile sale (cu excepția primului și ultimului) sunt distincte.</li>
+                  <li><strong>Lungimea unui lanț:</strong> Reprezintă numărul de muchii din care este compus.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Conexitate</h3>
+              <p style="margin-top: 0.5rem;">Un graf neorientat este <strong>conex</strong> dacă pentru oricare două noduri distincte $u$ și $v$ din graf, există cel puțin un lanț care le unește.</p>
+              <p>O <strong>componentă conexă</strong> este un subgraf conex maximal (adică un subgraf conex care nu poate fi extins prin adăugarea altor noduri fără a-și pierde proprietatea de conexitate). Un graf conex are o singură componentă conexă.</p>
+            </div>
+          </div>
+
+          <!-- Subtab: Grafuri Orientate -->
+          <div class="tab-panel" id="theory-directed">
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <h3>1. Definiție</h3>
+              <p style="margin-top: 0.5rem;">Un <strong>graf orientat</strong> (sau digraf) este o pereche ordonată $G = (V, A)$, unde:</p>
+              <ul>
+                <li><strong>$V$</strong> este mulțimea finită și nevidă a <strong>nodurilor</strong>.</li>
+                <li><strong>$A$</strong> este o mulțime de perechi ordonate de elemente distincte din $V$, numite <strong>arce</strong>. Un arc de la $u$ la $v$ se notează cu $(u, v)$, unde $u$ este originea (sau extremitatea inițială), iar $v$ este destinația (sau extremitatea finală).</li>
+              </ul>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Gradele unui nod orientat</h3>
+                <p style="margin-top: 0.5rem;">La grafurile orientate, deosebim două tipuri de grade pentru un nod $v$:</p>
+                <ul>
+                  <li><strong>Gradul interior ($d^-(v)$):</strong> Numărul de arce care au destinația în $v$ (care „intră” în nod).</li>
+                  <li><strong>Gradul exterior ($d^+(v)$):</strong> Numărul de arce care au originea în $v$ (care „ies” din nod).</li>
+                  <li><strong>Teoremă:</strong> Suma gradelor interioare ale tuturor nodurilor este egală cu suma gradelor exterioare, ambele fiind egale cu numărul total de arce: $\sum d^-(v) = \sum d^+(v) = |A|$.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Drum și Ciclu orientat</h3>
+                <ul>
+                  <li><strong>Drum:</strong> O succesiune de noduri $(v_1, v_2, \dots, v_k)$ cu proprietatea că $(v_i, v_{i+1})$ este un arc în graf pentru orice $1 \le i < k$. Este simplu dacă nu repetă arce, și elementar dacă nu repetă noduri.</li>
+                  <li><strong>Ciclu:</strong> Un drum în care primul nod coincide cu ultimul.</li>
+                  <li><strong>Tare conexitate:</strong> Un graf orientat este <strong>tare conex</strong> dacă pentru oricare două noduri $u$ și $v$, există atât un drum de la $u$ la $v$, cât și un drum de la $v$ la $u$.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: Arbori -->
+          <div class="tab-panel" id="theory-trees">
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <h3>Definiție și Caracteristici</h3>
+              <p style="margin-top: 0.5rem;">Un <strong>arbore</strong> este un graf neorientat, conex și aciclic (fără cicluri).</p>
+              <p>Arborii sunt folosiți pe scară largă în informatică pentru stocarea structurată a datelor, algoritmi de căutare (arbori binari de căutare) și reprezentarea ierarhiilor (cum ar fi sistemul de fișiere de pe computer).</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Proprietăți fundamentale</h3>
+                <p style="margin-top: 0.5rem;">Fie $G = (V, M)$ un graf neorientat cu $n$ noduri. Următoarele afirmații sunt echivalente:</p>
+                <ol style="padding-left: 1.25rem; font-size: 0.9rem;">
+                  <li>$G$ este un arbore (conex și aciclic).</li>
+                  <li>$G$ este aciclic și are exact $n-1$ muchii.</li>
+                  <li>$G$ este conex și are exact $n-1$ muchii.</li>
+                  <li>Între oricare două noduri distincte din $G$ există un <strong>unic</strong> drum elementar.</li>
+                  <li>$G$ este aciclic minimal (dacă mai ștergem o muchie își pierde conexitatea) și conex maximal (dacă mai adăugăm o muchie între două noduri neadiacente se formează exact un ciclu).</li>
+                </ol>
+              </div>
+              <div class="card">
+                <h3>Arbori cu Rădăcină</h3>
+                <p style="margin-top: 0.5rem;">Dacă fixăm un nod special numit <strong>rădăcină</strong>, arborele devine orientat de la rădăcină spre frunze, stabilind relații ierarhice:</p>
+                <ul>
+                  <li><strong>Tată:</strong> Nodul părinte de pe nivelul superior direct conectat.</li>
+                  <li><strong>Fiu:</strong> Nodurile descendente directe de pe nivelul inferior.</li>
+                  <li><strong>Frunze:</strong> Nodurile care nu au niciun fiu (gradul lor exterior în structură este 0).</li>
+                  <li><strong>Înălțime:</strong> Lungimea celui mai lung drum de la rădăcină la o frunză.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: Reprezentări & Sincronizator -->
+          <div class="tab-panel" id="theory-repr">
+            <div class="grid-2" style="margin-bottom: 1.5rem;">
+              <div class="card">
+                <h3>Matricea de adiacență</h3>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Este o matrice pătratică $A$ de dimensiune $n \times n$ (unde $n$ este numărul de noduri) în care:</p>
+                <p style="font-family: var(--font-code); font-size: 0.85rem; background: var(--bg-secondary); padding: 0.5rem; border-radius: 4px; text-align: center;">
+                  A[i][j] = 1, dacă există muchia/arcul (i, j)<br>
+                  A[i][j] = 0, în caz contrar.
+                </p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Pentru grafurile neorientate, matricea este simetrică față de diagonala principală, iar elementele de pe diagonală sunt 0.</p>
+              </div>
+              <div class="card">
+                <h3>Liste de adiacență</h3>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Pentru fiecare nod $i$, se reține o listă cu toate nodurile cu care acesta este adiacent direct. Este o reprezentare mult mai eficientă din punct de vedere al memoriei pentru grafurile rare (cu puține muchii), ocupând spațiu proporțional cu $O(n + m)$, spre deosebire de matricea de adiacență care ocupă întotdeauna $O(n^2)$.</p>
+              </div>
+            </div>
+
+            <!-- Interactive representation tool -->
+            <div class="card">
+              <h3 style="margin-bottom: 0.25rem;">Sincronizator Interactiv de Reprezentări</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">Editează direct valorile din matricea de mai jos (apasă pe 0 sau 1) și observă cum se modifică în timp real lista de adiacență corespunzătoare și desenul grafului (neorientat).</p>
+              
+              <div class="interactive-repr">
+                <!-- Visual Box -->
+                <div class="repr-canvas-container">
+                  <div class="repr-canvas-box" id="repr-visual-box">
+                    <!-- Graph nodes will be drawn dynamically in JS -->
+                  </div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Desenul Grafului</span>
+                </div>
+
+                <!-- Matrix Box -->
+                <div>
+                  <h4 style="font-size: 0.95rem; text-align: center; margin-bottom: 0.5rem; color: var(--accent-cyan);">Matrice de Adiacență</h4>
+                  <table class="matrix-table" id="repr-matrix">
+                    <thead>
+                      <tr>
+                        <th></th>
+                        <th>1</th>
+                        <th>2</th>
+                        <th>3</th>
+                        <th>4</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- List Box -->
+                <div>
+                  <h4 style="font-size: 0.95rem; text-align: center; margin-bottom: 0.5rem; color: var(--accent-cyan);">Liste de Adiacență</h4>
+                  <div class="adj-list-container" id="repr-lists">
+                    <!-- Rendered by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROBLEME REZOLVATE ================= -->
+      <section id="solved-problems" class="page-section">
+        <h2 class="section-title">Probleme Rezolvate</h2>
+        <p style="margin-bottom: 1.5rem;">Analizează algoritmii fundamentali implementați în C++. Folosește butoanele de filtrare pentru a selecta tipul problemelor.</p>
+        
+        <div class="problems-nav">
+          <button class="problems-filter-btn active" data-filter="all">Toate problemele</button>
+          <button class="problems-filter-btn" data-filter="neorientat">Grafuri Neorientate</button>
+          <button class="problems-filter-btn" data-filter="orientat">Grafuri Orientate</button>
+          <button class="problems-filter-btn" data-filter="arbori">Arbori</button>
+        </div>
+
+        <div class="problems-list" id="problems-accordion">
+          <!-- Dynamic rendering or pre-coded accordion cards -->
+          <!-- We will put 8 distinct cards here and handle expansion via JS -->
+        </div>
+      </section>
+
+      <!-- ================= PROBLEME PROPUSE ================= -->
+      <section id="proposed-problems" class="page-section">
+        <h2 class="section-title">Probleme Propuse</h2>
+        <p style="margin-bottom: 1.5rem;">Încearcă să rezolvi aceste 10 exerciții pentru a-ți evalua cunoștințele. Dacă ai nevoie de ajutor, poți expanda indiciile sau soluțiile complete.</p>
+        
+        <div id="proposed-problems-list">
+          <!-- JS will render the 10 exercises dynamically -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ INTERACTIV ================= -->
+      <section id="quiz" class="page-section">
+        <h2 class="section-title">Quiz Interactiv</h2>
+        <p style="margin-bottom: 1.5rem;">Verifică-ți nivelul cunoștințelor cu acest test grilă ce conține 15 întrebări de tip alegere multiplă, adevărat/fals și completare.</p>
+        
+        <div class="card quiz-container-box" id="quiz-main-container">
+          <div class="quiz-welcome" id="quiz-start-screen">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;">📝</div>
+            <h3>Pregătit pentru testare?</h3>
+            <p style="margin-top: 0.5rem; max-width: 500px; margin-left: auto; margin-right: auto;">Testul evaluează noțiunile de bază despre grafuri neorientate, orientate, grade, conexitate și proprietățile arborilor.</p>
+            <button class="btn-primary" id="btn-start-quiz" style="margin-top: 1.5rem;">
+              Începe Quiz-ul
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          
+          <div id="quiz-active-screen" style="display: none;">
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-bar-fill"></div>
+            </div>
+            <div class="quiz-info-header">
+              <span id="quiz-question-number">Întrebarea 1 din 15</span>
+              <span id="quiz-score-tracker">Scor curent: 0p</span>
+            </div>
+            <div class="quiz-question-text" id="quiz-question-txt">---</div>
+            
+            <!-- Question inputs -->
+            <div class="quiz-options" id="quiz-options-container" style="display: none;">
+              <!-- Option buttons go here -->
+            </div>
+            <div id="quiz-input-container" style="display: none;">
+              <input type="text" class="quiz-input-field" id="quiz-text-answer" placeholder="Introduceți răspunsul...">
+            </div>
+            
+            <!-- Feedback -->
+            <div class="quiz-feedback-box" id="quiz-feedback" style="display: none;">
+              <strong id="quiz-feedback-title">Corect!</strong>
+              <p id="quiz-feedback-desc" style="margin-top: 0.25rem; font-size: 0.85rem; color: inherit;"></p>
+            </div>
+            
+            <div class="quiz-footer">
+              <button class="btn-primary" id="btn-next-question">Verifică Răspunsul</button>
+            </div>
+          </div>
+
+          <div class="quiz-scoreboard" id="quiz-score-screen" style="display: none;">
+            <div class="score-radial">
+              <svg class="score-svg">
+                <defs>
+                  <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f2fe" />
+                    <stop offset="100%" stop-color="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+                <circle class="score-circle-bg" cx="75" cy="75" r="70" />
+                <circle class="score-circle-fill" id="score-ring-fill" cx="75" cy="75" r="70" />
+              </svg>
+              <div class="score-text-inner">
+                <div class="score-number" id="score-display-num">0</div>
+                <div class="score-max">din 15</div>
+              </div>
+            </div>
+            <div class="score-headline" id="score-message-title">Felicitări!</div>
+            <p id="score-message-body" style="max-width: 450px; margin: 0 auto 2rem auto;">Ai finalizat cu succes testul educațional.</p>
+            <button class="btn-primary" id="btn-restart-quiz">Încearcă din nou</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REBUS TEMATIC ================= -->
+      <section id="crossword" class="page-section">
+        <h2 class="section-title">Rebus Tematic</h2>
+        <p style="margin-bottom: 1rem;">Completează rebusul de mai jos cu termenii specifici învățați la capitolul Grafuri. Apasă pe oricare definiție pentru a localiza cuvântul în grilă. Căsuțele corecte devin verzi în timp real!</p>
+        
+        <div class="crossword-layout">
+          <!-- Grid -->
+          <div class="crossword-container">
+            <div class="crossword-grid" id="crossword-grid-container">
+              <!-- Grid cells rendered dynamically in JS -->
+            </div>
+          </div>
+          
+          <!-- Clues -->
+          <div class="crossword-clues">
+            <div class="clues-section">
+              <h3>Orizontal (Row)</h3>
+              <ul class="clues-list" id="clues-horizontal">
+                <!-- Horiz clues rendered by JS -->
+              </ul>
+            </div>
+            <div class="clues-section">
+              <h3>Vertical (Col)</h3>
+              <ul class="clues-list" id="clues-vertical">
+                <!-- Vert clues rendered by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="crossword-actions">
+          <button class="btn-sm btn-hint" id="btn-crossword-verify" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Verifică Grila</button>
+          <button class="btn-sm btn-solve" id="btn-crossword-reset" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; background: var(--bg-card); color: #fff; border: 1px solid var(--border-color)">Resetează</button>
+        </div>
+      </section>
+
+      <!-- ================= APLICAȚII COTIDIENE ================= -->
+      <section id="applications" class="page-section">
+        <h2 class="section-title">Aplicațiile Grafurilor în Viața Cotidiană</h2>
+        <p style="margin-bottom: 1.5rem;">Descoperă 5 dintre cele mai importante utilizări ale grafurilor în activitățile noastre de zi cu zi. Selectează domeniul pentru a vedea modelarea matematică și o simulare animată.</p>
+        
+        <div class="tabs-container">
+          <div class="tabs-nav" id="app-tabs-navigation">
+            <button class="tab-btn active" data-app="app-telephony">Rețele de Telefonie</button>
+            <button class="tab-btn" data-app="app-maps">Hărți & GPS</button>
+            <button class="tab-btn" data-app="app-railways">Rețele Feroviare</button>
+            <button class="tab-btn" data-app="app-flights">Zboruri Aeriene</button>
+            <button class="tab-btn" data-app="app-social">Rețele Sociale</button>
+          </div>
+
+          <div class="app-tabs-content" id="app-tabs-panels">
+            <!-- Rendered in JS dynamically to manage canvas animation context cleaner -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SIMULATOR & GALERIE ================= -->
+      <section id="simulator" class="page-section">
+        <h2 class="section-title">Simulator Interactiv de Grafuri & Galerie</h2>
+        <p style="margin-bottom: 1.5rem;">Construiește propriul tău graf în spațiul de lucru și simulează vizual parcurgerile <strong>BFS (Breadth-First Search)</strong> sau <strong>DFS (Depth-First Search)</strong> pas cu pas.</p>
+        
+        <div class="visualizer-workspace">
+          <!-- Canvas Workstation -->
+          <div class="canvas-wrapper">
+            <div class="canvas-toolbar">
+              <div class="toolbar-group">
+                <button class="tool-btn active" id="tool-add-node">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                  <span>Nod nou</span>
+                </button>
+                <button class="tool-btn" id="tool-add-edge">
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" stroke-dasharray="3 3"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+                  <span>Trasează Muchie</span>
+                </button>
+                <button class="tool-btn" id="tool-delete">
+                  <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round"/></svg>
+                  <span>Șterge</span>
+                </button>
+              </div>
+
+              <div class="toolbar-group">
+                <button class="tool-btn" id="btn-toggle-directed">
+                  <span id="directed-status-txt">Tip: Neorientat</span>
+                </button>
+                <button class="tool-btn" id="btn-clear-canvas" style="color: var(--danger)">
+                  <span>Curăță Tot</span>
+                </button>
+              </div>
+            </div>
+
+            <canvas id="simulator-canvas"></canvas>
+
+            <div class="canvas-instructions">
+              <span id="canvas-instruction-text">Apasă oriunde pe spațiul de lucru pentru a adăuga un nod.</span>
+            </div>
+          </div>
+
+          <!-- Controls and Data Structures -->
+          <div class="visualizer-sidebar">
+            <div class="vis-control-panel">
+              <div class="vis-section-title">Control Algoritm</div>
+              <div style="margin-bottom: 0.75rem;">
+                <label style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Nod de pornire:</label>
+                <select id="select-start-node" class="quiz-input-field" style="padding: 0.5rem; margin-bottom: 0; font-size: 0.85rem; height: auto;">
+                  <option value="">Alege un nod...</option>
+                </select>
+              </div>
+              <div class="vis-btn-grid">
+                <button class="btn-vis primary-vis" id="btn-run-bfs">Rulează BFS</button>
+                <button class="btn-vis primary-vis" id="btn-run-dfs">Rulează DFS</button>
+              </div>
+              <div class="vis-btn-grid" style="grid-template-columns: 1fr;">
+                <button class="btn-vis" id="btn-run-dijkstra" style="color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.25);">Găsește Drum Minim (Dijkstra)</button>
+              </div>
+              <div class="vis-section-title" style="margin-top: 1rem; margin-bottom: 0.5rem;">Istoric Execuție</div>
+              <div class="simulation-log-box" id="simulation-log">
+                <div class="log-entry info">Așteptare comenzi... Adaugă noduri și muchii în stânga.</div>
+              </div>
+            </div>
+
+            <div class="vis-data-structures">
+              <div class="vis-section-title">Vizualizare Structuri de Date</div>
+              
+              <div class="ds-title" id="ds-type-label">Coada / Stiva:</div>
+              <div class="ds-display" id="ds-queue-stack-box">
+                <span style="color: var(--text-muted); font-size: 0.75rem;">Structură goală</span>
+              </div>
+              
+              <div class="ds-title">Noduri Vizitate (Ordinea Finală):</div>
+              <div class="ds-display" id="ds-visited-box">
+                <span style="color: var(--text-muted); font-size: 0.75rem;">Niciun nod vizitat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Representation inside the Simulator Page -->
+        <div class="realtime-repr-panel" style="margin-top: 2rem;">
+          <div class="vis-section-title">Reprezentare Automată în timp real a Grafului Creat</div>
+          <div class="grid-2" style="margin-top: 1rem;">
+            <div>
+              <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--accent-cyan);">Matrice de Adiacență</h4>
+              <div style="overflow-x: auto; background-color: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border-color); padding: 1rem;">
+                <table class="matrix-table" id="sim-matrix-table">
+                  <tbody>
+                    <tr><td>Treceți la desenarea grafului pentru a genera matricea...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--accent-cyan);">Liste de Adiacență</h4>
+              <div style="background-color: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border-color); padding: 1rem; min-height: 100px; font-family: var(--font-code); font-size: 0.85rem;" id="sim-list-box">
+                Graful este gol.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Gallery -->
+        <h2 class="section-title" style="margin-top: 3.5rem; margin-bottom: 1.5rem;">Galerie de Grafuri</h2>
+        <p>Parcurge galeria de grafuri educaționale reprezentând concepte vizuale cheie din proiectul nostru.</p>
+        
+        <div class="media-carousel">
+          <div class="carousel-slides" id="carousel-slides-container">
+            <!-- Slides rendered dynamically by JS -->
+          </div>
+          
+          <div class="carousel-nav">
+            <button class="carousel-btn" id="carousel-prev">
+              <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="carousel-btn" id="carousel-next">
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BIBLIOGRAFIE ================= -->
+      <section id="bibliography" class="page-section">
+        <h2 class="section-title">Bibliografie</h2>
+        <p style="margin-bottom: 1.5rem;">Resursele didactice, manualele și platformele online utilizate pentru realizarea acestui material educațional:</p>
+        
+        <div class="card">
+          <ul class="biblio-list">
+            
+            <li class="biblio-item">
+              <div class="biblio-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <div class="biblio-content">
+                <h4>Manual de Informatică pentru clasa a XI-a, Profilul Real</h4>
+                <p>Editura L&S Soft / Editura Polirom. Autori: Vlad Huțanu, Tudor Sorin. Manualele de bază utilizate în liceu pentru predarea teoriei grafurilor și arborilor în limbajul C++.</p>
+              </div>
+            </li>
+            
+            <li class="biblio-item">
+              <div class="biblio-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              </div>
+              <div class="biblio-content">
+                <h4>Platforma educațională pbInfo.ro</h4>
+                <p>Sursă principală de exerciții și probleme de algoritmică specifice olimpiadelor și evaluărilor școlare, utilizată pentru codul sursă al problemelor rezolvate.</p>
+                <a href="https://www.pbinfo.ro" target="_blank" class="biblio-link">
+                  Accesează pbInfo
+                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="biblio-item">
+              <div class="biblio-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              </div>
+              <div class="biblio-content">
+                <h4>Infoarena.ro</h4>
+                <p>Platformă românească dedicată informaticii de performanță, folosită pentru aprofundarea algoritmilor avansați (Kruskal, Dijkstra, Tarjan).</p>
+                <a href="https://www.infoarena.ro" target="_blank" class="biblio-link">
+                  Accesează Infoarena
+                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="biblio-item">
+              <div class="biblio-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="biblio-content">
+                <h4>Resurse Multimedia & Icons</h4>
+                <p>Imagini create prin desen vectorial (SVG) în cod de către echipa proiectului și pictograme asigurate de librării open-source. Canvas API folosit pentru simulatorul interactiv.</p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookie-banner">
+    <div class="cookie-content">
+      <span class="cookie-icon">🍪</span>
+      <p>Acest site folosește cookie-uri pentru a-ți asigura o experiență de învățare optimă. Prin continuarea navigării, ești de acord cu utilizarea acestora.</p>
+    </div>
+    <button class="btn-sm btn-solve" id="btn-accept-cookies" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; border-radius: 6px;">Acceptă</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
